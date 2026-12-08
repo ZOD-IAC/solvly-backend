@@ -14,7 +14,7 @@ export const createQuestion = async (req, res) => {
     const { title, content, tags } = req.body;
     const { _id: userId } = req.user;
 
-    const isExistingQuestion = await Question.find({ title });
+    const isExistingQuestion = await Question.findOne({ title });
 
     if (isExistingQuestion) {
       return res.status(409).json({
